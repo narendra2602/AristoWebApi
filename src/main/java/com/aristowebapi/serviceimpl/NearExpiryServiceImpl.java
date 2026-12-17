@@ -38,6 +38,8 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 	
 	private String getTitle(NearExpiryRequest request,NearExpiry data)
 	{
+		
+		System.out.println("#### request type "+request.getReportType());
 		StringBuilder title=new StringBuilder();
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		title.append(aristoWebMessageConstant.divisionMap.get(String.valueOf(request.getDivCode())));
@@ -55,7 +57,22 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 	}
 
 
-	
+	private String getTitle1(NearExpiryRequest request,NearExpiry data)
+	{
+		
+		System.out.println("#### request type "+request.getReportType());
+		StringBuilder title=new StringBuilder();
+		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		title.append(aristoWebMessageConstant.divisionMap.get(String.valueOf(request.getDivCode())));
+
+		title.append(" STOCK AS ON : ");
+//		title.append(sdf.format(data.getFiledate()));
+		title.append((data.getFiledate()));
+		
+		return title.toString();
+
+	}
+
 	@Override
 	public ApiResponse<NearExpiryResponse> getExpiryReport(NearExpiryRequest request) {
 		logger.info(AristoWebLogMsgConstant.NEAR_EXPIRY_SERVICE,"getExpiryReport");
@@ -271,7 +288,7 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 			
 			if(first)
 			{
-				title = getTitle(request, data);
+				title = getTitle1(request, data);
 				pname=data.getPname();
 				branch=data.getBranch_name();
 				first=false;
@@ -280,8 +297,8 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 			if(!pname.equalsIgnoreCase(data.getPname()) && request.getReportType()==1)
 			{
 				response=new NearExpiryBranchWiseResponse();
-				response.setBranch(data.getBranch_name());
-				response.setProduct(pname+" Total");
+				response.setBranch("Total");
+				response.setProduct(pname);
 				response.setPack("");
 				response.setBatchNo("");
 				response.setExpiryDate("");
@@ -344,8 +361,8 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 		if(request.getReportType()==1)
 		{
 			response=new NearExpiryBranchWiseResponse();
-			response.setBranch(branch);
-			response.setProduct(pname+" Total");
+			response.setBranch("Total");
+			response.setProduct(pname);
 			response.setPack("");
 			response.setBatchNo("");
 			response.setExpiryDate("");
@@ -361,8 +378,8 @@ public class NearExpiryServiceImpl implements NearExpiryService{
 		}
     	
 		response=new NearExpiryBranchWiseResponse();
-		response.setBranch(branch);
-		response.setProduct("Grand Total");
+		response.setBranch("Grand Total");
+		response.setProduct(" ");
 		response.setPack("");
 		response.setBatchNo("");
 		response.setExpiryDate("");

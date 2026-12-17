@@ -1,8 +1,9 @@
 package com.aristowebapi.dao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.query.Procedure;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +23,11 @@ public interface FieldSetupRepository extends JpaRepository<FieldSetup, Long> {
     /**
      * STEP 3: Call stored procedure after upload
      */
+    
     @Transactional
-    @Query(value = "CALL fieldsetup()", nativeQuery = true)
+    @Procedure(procedureName = "fieldsetup")
     void updateAllData();
+    
+    
+//     @Query(value = "CALL fieldsetup()", nativeQuery = true)
 }

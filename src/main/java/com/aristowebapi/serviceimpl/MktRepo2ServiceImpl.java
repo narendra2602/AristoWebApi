@@ -476,7 +476,6 @@ public class MktRepo2ServiceImpl implements MktRepo2Service {
 		for (int i=0;i<size;i++)
 		{
 			MktRepo2 data = MktRepo2List.get(i);
-			
 			if(first)
 			{
 				title = getTitle1(request, data);
@@ -532,10 +531,11 @@ public class MktRepo2ServiceImpl implements MktRepo2Service {
 		    	response.setCumGthPer(data.getCumlysval()!=0?AppCalculationUtils.calculateGth(data.getCummsaleval(), data.getCumlysval()):0.0);
 		    	response.setPmr(data.getnrep()!=0?AppCalculationUtils.calculatePmr(data.getCummsaleval(), data.getnrep()):0);
 		    }
-		    if(data.getBrname().contains("Total"))
 		    
+		    if(data.getBrname().contains("Total"))
 		    	response.setColor(1);
-	    	saleList.add(response);
+
+		    saleList.add(response);
 
 	    	
 		    if(!data.getBrname().equalsIgnoreCase("Total : "))

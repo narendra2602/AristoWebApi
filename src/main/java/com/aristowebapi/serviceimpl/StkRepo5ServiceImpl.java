@@ -59,8 +59,8 @@ public class StkRepo5ServiceImpl {
 					,request.getSmon(),request.getEmon(),request.getCode(),request.getLoginId());
 */				
 			
-			List<HashMap<String, Object>> StkRepo5List =  stkRepo5Repository.getStockiestRepo5(request.getMyear(),request.getDivCode(),request.getDepoCode()
-					,request.getSmon(),request.getEmon(),request.getCode(),request.getLoginId());
+			List<HashMap<String, Object>> StkRepo5List =  stkRepo5Repository.getStockiestRepo5A(request.getMyear(),request.getDivCode(),request.getDepoCode()
+					,request.getSmon(),request.getEmon(),request.getCode(),request.getLoginId(),request.getBatchNo());
 			size = StkRepo5List.size();
 		
 			logger.info("size of the data is {}",size);

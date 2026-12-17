@@ -138,7 +138,7 @@ public class DailyReportServiceImpl  implements DailyReportService{
 			{		
 
 				
-					System.out.println("value of tp "+data.getTp()+" status is value "+data.getStatus()+" "+data.getBr_name());
+//					System.out.println("value of tp "+data.getTp()+" status is value "+data.getStatus()+" "+data.getBr_name());
 				if(data.getTp()<50)
 				{
 					if(branchMap.containsKey(data.getDepo_code()))
@@ -208,7 +208,8 @@ public class DailyReportServiceImpl  implements DailyReportService{
 					response.setStatus(status?"Open":"Close");
 */
 				
-				if(data.getTp()<302 || data.getTp()==970 || data.getTp()==990 || data.getTp()==980)
+				System.out.println("tp ki value and status "+data.getTp()+" "+data.getStatus()+" "+data.getDiv_name());
+				if(data.getTp()<302 || data.getTp()==970 || data.getTp()==990 || data.getTp()==980 )
 					response.setStatus(data.getStatus());
 				else if(data.getTp()==995 || data.getTp()==996 || data.getTp()==997 || data.getTp()==998 || data.getTp()==999)
 					response.setStatus(data.getStatus());
@@ -448,7 +449,7 @@ public class DailyReportServiceImpl  implements DailyReportService{
 		Map<Integer,String> branchMap = new HashMap<Integer,String>();
 		try {
 
-		DailyReportList=dailyReportDao.getDayWiseReport(request.getDivCode(),request.getMyear(),request.getMonth(),request.getRepType());
+		DailyReportList=dailyReportDao.getDayWiseReport(request.getDivCode(),request.getMyear(),request.getMonth(),request.getRepType(),request.getLoginId());
 		String wmonth=dailyReportDao.getMonth(request.getMyear(), request.getMonth());
 		size=DailyReportList.size();
 		logger.info("size of the data is {}",size);

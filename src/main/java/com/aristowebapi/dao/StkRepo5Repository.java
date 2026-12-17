@@ -29,7 +29,7 @@ import org.springframework.stereotype.Repository;
 	    @PostConstruct
 	    public void init() {
 	        simpleJdbcCall = new SimpleJdbcCall(jdbcTemplate)
-	                .withProcedureName("web_stockiest_repo5New")
+	                .withProcedureName("web_stockiest_repo5NewA")
 	                .returningResultSet("stockiestData", new RowMapper<Map<String, Object>>() {
 	                    @Override
 	                    public Map<String, Object> mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -58,7 +58,7 @@ import org.springframework.stereotype.Repository;
 	    
 
 	    @SuppressWarnings("unchecked")
-		public List<HashMap<String, Object>> getStockiestRepo5(int myear,int divCode,int depoCode,int smon,int emon,int code,int loginId) {
+		public List<HashMap<String, Object>> getStockiestRepo5A(int myear,int divCode,int depoCode,int smon,int emon,int code,int loginId,String batchNo) {
 	        Map<String, Object> inParams = new HashMap<>();
 	        inParams.put("in_myear", myear);
 	        inParams.put("in_div", divCode);
@@ -67,6 +67,7 @@ import org.springframework.stereotype.Repository;
 	        inParams.put("in_tmnth", emon);
 	        inParams.put("in_code", code);
 	        inParams.put("userid", loginId);
+	        inParams.put("userid", batchNo);
 
 	        Map<String, Object> out = simpleJdbcCall.execute(inParams);
 

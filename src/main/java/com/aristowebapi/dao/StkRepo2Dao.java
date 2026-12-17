@@ -31,10 +31,10 @@ public interface StkRepo2Dao extends JpaRepository<MktDataDto, Integer> {
 	@Query(value = "SELECT mnth_code,mnth_abbr FROM monthfl where mkt_year=:myear order by mnth_code", nativeQuery = true)
 	List<MonthDto> getAllMonth(@Param("myear") int myear);
 
-	@Query(value = "SELECT concat(mac_name,',',mcity) name FROM aris.partyfst where div_code=:div and depo_code=:depo and mac_code=:code", nativeQuery = true)
+	@Query(value = "SELECT concat(mac_name,',',mcity) name FROM newmis.partyfst where div_code=:div and depo_code=:depo and mac_code=:code", nativeQuery = true)
 	String getPartyName(@Param("div") int div,@Param("depo") int depo,@Param("code") String code);
 
-	@Query(value = "SELECT ter_name FROM aris.hqmast where div_code=:div and depo_code=:depo and mkt_year=:myear and ter_code=:code ", nativeQuery = true)
+	@Query(value = "SELECT ter_name FROM newmis.hqmast where div_code=:div and depo_code=:depo and mkt_year=:myear and ter_code=:code ", nativeQuery = true)
 	String getHqName(@Param("div") int div,@Param("depo") int depo,@Param("myear") int myear,@Param("code") int code);
 	
 	

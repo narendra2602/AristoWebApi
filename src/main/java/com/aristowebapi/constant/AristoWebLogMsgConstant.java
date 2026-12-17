@@ -132,6 +132,9 @@ public class AristoWebLogMsgConstant {
 	public static final String MIS_REPO31_SERVICE="MisRepo31ServiceImpl:: {} method execution started, myear : {} , div_code: {} , depo_code: {} , user_type: {} , login_id: {} , hq_code: {}";
 
 
+	public static final String MIS_REPO99_SERVICE="MisRepo99ServiceImpl:: {} method execution started, myear : {} , div_code: {} , depo_code: {} , user_type: {} , login_id: {} , hq_code: {}";
+
+	
 	public static final String Abm_Reporting_CONTROLLER="AbmReportingController {} method execution started , login_id: {}";
 	public static final String Abm_Reporting_SERVICE="AbmReportingServiceImpl:: {} method execution started, , login_id: {} ";
 

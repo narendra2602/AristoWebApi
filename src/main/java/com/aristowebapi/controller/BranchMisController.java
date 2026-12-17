@@ -18,14 +18,17 @@ import com.aristowebapi.request.BranchMisRepo5Request;
 import com.aristowebapi.request.BranchMisRepo6Request;
 import com.aristowebapi.request.BranchMisRepo8Request;
 import com.aristowebapi.request.MisRepo31Request;
+import com.aristowebapi.request.SchemeSalesRequest;
 import com.aristowebapi.response.ApiResponse;
 import com.aristowebapi.response.BranchMisRepo5Response;
 import com.aristowebapi.response.BranchMisRepo6Response;
 import com.aristowebapi.response.BranchMisRepo8AchResponse;
 import com.aristowebapi.response.BranchMisRepo8Response;
 import com.aristowebapi.response.MisRepo31Response;
+import com.aristowebapi.response.MisRepo99Response;
 import com.aristowebapi.service.BranchMisservice;
 import com.aristowebapi.service.MisRepo31Service;
+import com.aristowebapi.service.MisRepo99Service;
 import com.aristowebapi.utility.AppRequestParameterUtils;
 
 @RestController
@@ -47,6 +50,10 @@ public class BranchMisController {
 	@Autowired
 	private MisRepo31Service  misRepo31Service;
 
+	@Autowired
+	private MisRepo99Service  misRepo99Service;
+
+	
 	
 	@GetMapping("${mrc_branch_mis_repo5_path}")
 	public ResponseEntity<ApiResponse<BranchMisRepo5Response>> getBranchMisRepo5(@RequestBody BranchMisRepo5Request request,HttpServletRequest req)
@@ -115,6 +122,21 @@ public class BranchMisController {
 		logger.info(AristoWebLogMsgConstant.MIS_REPO31_CONTROLLER,"getMisRepo31", request.getMyear(),request.getDivCode(),request.getDepoCode(),request.getUtype(),request.getLoginId(),request.getHqCode());
 		
 		return new ResponseEntity<ApiResponse<MisRepo31Response>>(misRepo31Service.getMisRepo31(request), HttpStatus.OK);
+	
+	}
+
+	
+	@GetMapping("${mrc_mis_repo99_path}")
+	public ResponseEntity<ApiResponse<MisRepo99Response>> getMisRepo99(@RequestBody SchemeSalesRequest request,HttpServletRequest req)
+	{
+		
+
+		int requestValues[]=getRequestData(req);
+		request.setLoginId(requestValues[0]);
+		request.setUtype(requestValues[1]);
+		logger.info(AristoWebLogMsgConstant.MIS_REPO31_CONTROLLER,"getMisRepo99", request.getMyear(),request.getDivCode(),request.getDepoCode(),request.getUtype(),request.getLoginId(),request.getProductCode());
+		
+		return new ResponseEntity<ApiResponse<MisRepo99Response>>(misRepo99Service.getMisRepo99(request), HttpStatus.OK);
 	
 	}
 

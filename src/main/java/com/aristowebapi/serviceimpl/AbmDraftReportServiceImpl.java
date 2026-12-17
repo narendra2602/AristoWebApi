@@ -57,12 +57,36 @@ public class AbmDraftReportServiceImpl implements AbmDraftReportService {
      	
         try {
 
-            int mnthCode = abmReportingDao.getMonthCode(
-                    abmReportingDraftRequest.getMyear(),
-                    abmReportingDraftRequest.getMnthCode());
-
-            abmReportingDraftRequest.setMnthCode(mnthCode);
-
+        	System.out.println("logiid ki value "+abmReportingDraftRequest.getLoginId());
+            String nextMnthCode = abmReportingDao.getMonthCode(abmReportingDraftRequest.getLoginId());
+            int mnthCode=0;
+            int myear=0;
+            System.out.println("nextmnthcode is "+nextMnthCode);
+            if(nextMnthCode!=null)
+            {
+            	String result[]=nextMnthCode.split("\\|");
+            	System.out.println("result mai value "+result[0]+" ****  "+result[1]);
+            	
+            	try {
+					mnthCode = Integer.parseInt(result[0]);
+					myear = Integer.parseInt(result[1]);
+					abmReportingDraftRequest.setMyear(myear);
+					
+					System.out.println("NEXT MONTH CODE "+mnthCode+" "+myear);
+				} catch (Exception e) {
+					System.out.println("catch mai aaya kya ");
+		              mnthCode = abmReportingDao.getMonthCode(abmReportingDraftRequest.getMyear(),abmReportingDraftRequest.getMnthCode());
+				}
+            }
+            else
+            {
+            	System.out.println("else  mai aaya kya ****");
+            	
+              mnthCode = abmReportingDao.getMonthCode(abmReportingDraftRequest.getMyear(),abmReportingDraftRequest.getMnthCode());
+            	
+            }
+        	abmReportingDraftRequest.setMnthCode(mnthCode);
+            
             // 🔹 Check existing draft
             Optional<AbmDraftReportEntity> existingDraft =
                     reportRepository.findByLoginIdAndMnthCodeAndMyear(

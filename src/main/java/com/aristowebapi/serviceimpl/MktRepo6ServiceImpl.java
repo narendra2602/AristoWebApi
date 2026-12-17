@@ -603,6 +603,8 @@ public class MktRepo6ServiceImpl implements MktRepo6Service  {
 			pmr=AppCalculationUtils.calculatePmr(columnTotal, fs);
 			months.put("cumPmr", pmr);
 			bmfs+=fs;
+			gmfs+=mfs;
+			
 		}
 		response.setMonths(months);
 		saleList.add(response);
@@ -755,7 +757,7 @@ public class MktRepo6ServiceImpl implements MktRepo6Service  {
 	
 	@Override
 	public ApiResponse<MktRepo6aResponse> getMktRepo6a(MktRepo6aRequest request) {
-		logger.info(AristoWebLogMsgConstant.MKT_REPORT_SERVICE_06,"getMktRepo6");
+		logger.info(AristoWebLogMsgConstant.MKT_REPORT_SERVICE_06,"getMktRepo6aaaaa");
 		
 		List<MonthDto> monthData = mktRepo6Dao.getAllMonth(request.getMyear());
 		int sz=monthData.size();
@@ -1224,6 +1226,7 @@ public class MktRepo6ServiceImpl implements MktRepo6Service  {
 			pmr=AppCalculationUtils.calculatePmr(columnTotal, fs);
 			months.put("cumPmr", pmr);
 			bmfs+=fs;
+			gmfs+=mfs;
 		response.setMonths(months);
 		saleList.add(response);
 		bmonthlySale+=monthlySale;

@@ -28,11 +28,11 @@ public interface DailyReportDao extends JpaRepository<MktDataDto, Integer> {
 	List<DailyEntryStatus> getDailyUpdationStatus(@Param("login_id") int login_id,
 			@Param("entry_date") Date entry_date,@Param("month") int month);
 
-	@Query(value="CALL day_wise_billing_report(:div_code,:myear,:month,:rep_type);", nativeQuery=true)
+	@Query(value="CALL day_wise_billing_report(:div_code,:myear,:month,:rep_type,:loginId);", nativeQuery=true)
 	List<DayWiseReport> getDayWiseReport(@Param("div_code") int div_code,
 			@Param("myear") int myear,
 			@Param("month") int month,
-			@Param("rep_type") int rep_type);
+			@Param("rep_type") int rep_type,@Param("loginId") int loginId);
 
 	
 	

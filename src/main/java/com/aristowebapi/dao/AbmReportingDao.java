@@ -38,6 +38,12 @@ public interface AbmReportingDao  extends JpaRepository<MktDataDto, Integer> {
 	@Query(value = "select mnth_code from perdmast where mkt_year=:myear and mkt_ord=:emon", nativeQuery = true)
 	int getMonthCode(@Param("myear") int myear,@Param("emon") int emon);
 	
+	@Query(value = " SELECT concat(nextmnth,'|',"+
+	" case when mkt_ord=12 then mkt_year+1 else mkt_year end ) myear  FROM perdmast WHERE mnth_code = "+ 
+	" (SELECT MAX(mnth_code) FROM abm_draft_report_entry WHERE emp_code=(select login_name from user_info where id=:loginId) AND draft_status = 'FINAL') ",nativeQuery = true)
+	String getMonthCode(@Param("loginId") int loginId);
+
+	
 	@Query(value = "select ter_name from hqmast where mkt_year=:myear and div_Code=:div_code and depo_code=:depo_code and ter_code=:hq_code", nativeQuery = true)
 	String getTerName(@Param("myear") int myear,@Param("div_code") int div_code,@Param("depo_code") int depo_code,@Param("hq_code") int hq_code);
 	

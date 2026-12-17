@@ -166,7 +166,7 @@ public class StkRepo9ServiceImpl implements StkRepo9Service {
 
 		try {
 			StkRepo5List=stkRepo9Dao.getStockiestRepo5(request.getMyear(),request.getDivCode(),request.getDepoCode()
-					,request.getSmon(),request.getEmon(),request.getCode(),request.getLoginId());
+					,request.getSmon(),request.getEmon(),request.getCode(),request.getLoginId(),request.getBatchNo());
 				
 			size = StkRepo5List.size();
 			

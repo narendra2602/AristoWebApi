@@ -1,4 +1,4 @@
-package com.aristowebapi.controller;
+ package com.aristowebapi.controller;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -43,6 +43,7 @@ public class LoginController {
 	{
 		logger.info(AristoWebLogMsgConstant.LOGIN_CONTROLLER,"authenticateUser");
 
+		
 		return new ResponseEntity<LoginResponse>(loginService.authenticateUser(request), HttpStatus.OK);
 	
 	}
